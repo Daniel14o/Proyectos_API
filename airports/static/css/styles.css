@@ -1,0 +1,502 @@
+/* =========================================================
+   CALCULADORA DE DISTANCIA — Estilo Aviación Clásica
+   Inspirado en los carteles de viaje vintage de los años 50
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@300;400;700&display=swap');
+
+/* ── Variables ── */
+:root {
+  --navy:      #0d1b2a;
+  --navy-mid:  #1b2f45;
+  --gold:      #c9a84c;
+  --gold-light:#e8c97a;
+  --cream:     #f5f0e8;
+  --cream-dark:#ede5d0;
+  --sky:       #4a90b8;
+  --sky-light: #7bbdd4;
+  --white:     #ffffff;
+  --shadow:    0 8px 32px rgba(13,27,42,0.18);
+  --shadow-sm: 0 2px 12px rgba(13,27,42,0.12);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  background-color: var(--navy);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(74,144,184,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.06) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  min-height: 100vh;
+  color: var(--cream);
+  padding: 2rem 1rem 4rem;
+}
+
+/* ── Decorative top border ── */
+body::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, var(--navy), var(--gold), var(--sky), var(--gold), var(--navy));
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+}
+
+/* ── Container ── */
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* ── Header ── */
+.page-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  animation: fadeDown 0.7s ease both;
+}
+
+.page-header .airline-tag {
+  display: inline-block;
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 0.3rem 1rem;
+  margin-bottom: 1.2rem;
+  opacity: 0.85;
+}
+
+.page-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.6rem;
+}
+
+.page-header h1 .accent {
+  color: var(--gold);
+}
+
+.page-header p {
+  font-size: 0.9rem;
+  color: rgba(245,240,232,0.55);
+  letter-spacing: 0.03em;
+}
+
+/* ── Divider ornamental ── */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1rem 0 1.8rem;
+  color: var(--gold);
+  opacity: 0.5;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+}
+.ornament::before,
+.ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.ornament::after {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* ── Card principal ── */
+.card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 4px;
+  backdrop-filter: blur(12px);
+  padding: 2.2rem 2.4rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.6s ease both 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Esquinas decorativas */
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  width: 20px; height: 20px;
+  border-color: var(--gold);
+  border-style: solid;
+  opacity: 0.4;
+}
+.card::before { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+.card::after  { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+
+/* ── Etiquetas de campo ── */
+.form-label {
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Inputs ── */
+.form-control {
+  width: 100%;
+  background: rgba(13,27,42,0.6);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 3px;
+  color: var(--white);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-align: center;
+  padding: 0.75rem 1rem;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+  outline: none;
+
+}
+
+.form-control::placeholder {
+  color: rgba(201,168,76,0.25);
+  font-weight: 400;
+}
+
+.form-control:focus {
+  border-color: var(--gold);
+  background: rgba(13,27,42,0.85);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.12), inset 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.form-text {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(245,240,232,0.35);
+  text-align: center;
+  margin-top: 0.4rem;
+}
+
+/* ── Separador ↔ ── */
+.arrow-sep {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 1.5rem;
+}
+
+.arrow-sep span {
+  font-size: 1.4rem;
+  color: var(--sky-light);
+  opacity: 0.7;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+/* ── Botón ── */
+.btn-primary {
+  display: block;
+  width: 100%;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+  background-size: 200% 100%;
+  border: none;
+  border-radius: 3px;
+  color: var(--navy);
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  cursor: pointer;
+  transition: background-position 0.4s, box-shadow 0.3s, transform 0.15s;
+  box-shadow: 0 4px 16px rgba(201,168,76,0.3);
+  margin-top: 1.8rem;
+}
+
+.btn-primary:hover {
+  background-position: 100% 0;
+  box-shadow: 0 6px 24px rgba(201,168,76,0.45);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* ── Alerta de error ── */
+.alert-danger {
+  background: rgba(180,50,50,0.15);
+  border: 1px solid rgba(220,80,80,0.4);
+  border-left: 3px solid #e05555;
+  border-radius: 3px;
+  color: #f0a0a0;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  animation: fadeUp 0.4s ease both;
+}
+
+.alert-danger strong {
+  color: #f5c0c0;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  color: #f0a0a0;
+  font-size: 1.1rem;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  padding: 0;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.btn-close:hover { opacity: 1; }
+
+/* ── Card de resultado ── */
+.card-result {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(74,144,184,0.3);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.5s ease both;
+}
+
+.card-result-header {
+  background: linear-gradient(135deg, var(--navy-mid), #1a3a55);
+  border-bottom: 1px solid rgba(74,144,184,0.3);
+  padding: 1rem 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.card-result-header h5 {
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--sky-light);
+  margin: 0;
+}
+
+.card-result-body {
+  padding: 1.8rem 2rem;
+}
+
+/* ── Aeropuertos origen/destino ── */
+.airports-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+}
+
+.airport-block {
+  text-align: center;
+}
+
+.airport-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.4);
+  margin-bottom: 0.5rem;
+}
+
+.airport-iata {
+  display: inline-block;
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+
+.airport-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.2rem;
+}
+
+.airport-location {
+  font-size: 0.72rem;
+  color: rgba(245,240,232,0.45);
+  letter-spacing: 0.03em;
+}
+
+.flight-path {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--sky-light);
+  opacity: 0.6;
+}
+
+.flight-path .plane-icon {
+  font-size: 1.3rem;
+  animation: fly 3s ease-in-out infinite;
+}
+
+.flight-path .path-line {
+  width: 1px;
+  height: 20px;
+  background: linear-gradient(to bottom, var(--sky-light), transparent);
+}
+
+/* ── Divisor ── */
+.result-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.2), transparent);
+  margin: 0 0 1.8rem;
+}
+
+/* ── Distancias ── */
+.distances-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.35);
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.distances-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8rem;
+}
+
+.distance-card {
+  background: rgba(13,27,42,0.5);
+  border: 1px solid rgba(201,168,76,0.15);
+  border-radius: 3px;
+  padding: 1rem 0.5rem;
+  text-align: center;
+  transition: border-color 0.25s, background 0.25s;
+}
+
+.distance-card:hover {
+  border-color: rgba(201,168,76,0.4);
+  background: rgba(13,27,42,0.75);
+}
+
+.distance-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--sky-light);
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+
+.distance-unit {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.35);
+}
+
+/* ── Footer decorativo ── */
+.page-footer {
+  text-align: center;
+  margin-top: 2.5rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245,240,232,0.2);
+  animation: fadeUp 0.6s ease both 0.4s;
+}
+
+/* ── Animaciones ── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.15); }
+}
+
+@keyframes fly {
+  0%, 100% { transform: translateX(-3px) rotate(-5deg); }
+  50%       { transform: translateX(3px) rotate(5deg); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 520px) {
+  .card { padding: 1.6rem 1.4rem; }
+  .card-result-body { padding: 1.4rem 1.2rem; }
+  .distances-grid { grid-template-columns: 1fr; gap: 0.6rem; }
+  .airport-iata { font-size: 1.6rem; }
+  .distance-value { font-size: 1.1rem; }
+}
+
+/* ── Fix color texto inputs ── */
+.form-control,
+.form-control:focus,
+.form-control:active {
+  color: #ffffff !important;
+}
+
+input[type="text"] {
+  color: #ffffff !important;
+}
+
+/* ── Botón referencia IATA ── */
+.btn-iata-ref {
+  display: inline-block;
+  font-family: 'Lato', sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.35);
+  border-radius: 3px;
+  padding: 0.5rem 1.2rem;
+  text-decoration: none;
+  transition: border-color 0.25s, background 0.25s, color 0.25s;
+}
+
+.btn-iata-ref:hover {
+  background: rgba(201,168,76,0.08);
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
